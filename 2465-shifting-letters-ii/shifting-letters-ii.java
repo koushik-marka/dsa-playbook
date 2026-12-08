@@ -22,7 +22,7 @@ class Solution {
             }
         }
 
-        String ans="";
+        StringBuilder ans=new StringBuilder();
         for(int i=1;i<s.length();i++){
             arr[i]+=arr[i-1];
         }
@@ -30,8 +30,8 @@ class Solution {
         for(int i=0;i<s.length();i++){
             st=((arr[i]%26)+26)%26;
             char ch=(char)('a'+((s.charAt(i)-'a')+st)%26);
-            ans+=ch;
+            ans.append(ch);
         }
-        return ans;
+        return ans.toString();
     }
 }
