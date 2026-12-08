@@ -5,23 +5,28 @@ class Solution {
         int t=k;
         int ans=0;
         while(r<nums.length){
-            if(nums[r]==0 && t>0){
-                t--;
-                ans=Math.max(r-l+1,ans);
-                r++;
+            if(t>0){
+                if(nums[r]==1){
+                    r++;
+                }
+                else{
+                    t--;
+                    r++;
+                }
+                ans=Math.max(ans,r-l);
             }
-            else if(nums[r]==0 && t==0){
+            else if(t==0 && nums[r]==0){
                 if(nums[l]==0){
-                    l++;
                     t++;
+                    l++;
                 }
                 else{
                     l++;
                 }
             }
             else{
-                ans=Math.max(r-l+1,ans);
                 r++;
+                ans=Math.max(ans,r-l);
             }
         }
         return ans;
