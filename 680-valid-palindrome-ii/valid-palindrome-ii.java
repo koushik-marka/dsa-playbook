@@ -20,10 +20,6 @@ class Solution {
             else break;
         }
         if(l==r) return true;
-        else{
-            return ispal(s,l+1,r) || ispal(s,l,r-1);
-        }
-        
-       
+        return ispal(s,l+1,r) || ispal(s,l,r-1);
     }
 }
