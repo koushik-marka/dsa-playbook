@@ -1,7 +1,6 @@
 class Solution {
     public String orderlyQueue(String s, int k) {
         if(k==1){
-            HashSet<String> hs=new HashSet<>();
             int l=s.length();
              String t=s+s;
              String ans=s;
