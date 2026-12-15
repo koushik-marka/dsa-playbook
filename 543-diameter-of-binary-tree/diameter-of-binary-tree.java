@@ -17,27 +17,15 @@ class Solution {
     int max=0;
     int height(TreeNode root){
         if(root==null) return 0;
-        if(root.left==null && root.right==null) return 1;
-        if(root.right==null){
-            return height(root.left)+1;
-        }
-        if(root.left==null){
-            return height(root.right)+1;
-        }
-        
-        return Math.max(height(root.left),height(root.right))+1;
-    }
-    void pre(TreeNode root){
-        if(root==null) return;
-        int l=height(root.left);
-        int r=height(root.right);
-        if(l+r>max) max=l+r;
-        pre(root.left);
-        pre(root.right);
+        int lh=height(root.left);
+        int rh=height(root.right);
+        if(lh+rh>max) max=lh+rh;
+        return Math.max(lh,rh)+1;
     }
     
+    
     public int diameterOfBinaryTree(TreeNode root) {
-        pre(root);
+        height(root);
         return max;
     }
 }
