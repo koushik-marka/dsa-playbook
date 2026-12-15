@@ -1,21 +1,20 @@
 class Solution {
-    void fun(int[][] arr,boolean vis[],int s){
-        if(vis[s]) return;
-        vis[s]=true;
-        for(int i=0;i<arr.length;i++){
-            if(arr[s][i]==1 && !vis[i]){
-                fun(arr,vis,i);
+    void fun(int[][] arr,boolean[] vis,int i){
+        if(vis[i]) return;
+        vis[i]=true;
+        for(int j=0;j<arr.length;j++){
+            if(arr[i][j]==1 && !vis[j]){
+                fun(arr,vis,j);
             }
         }
     }
-    public int findCircleNum(int[][] arr) {
-        int n=arr.length;
-        boolean vis[]=new boolean[n];
+    public int findCircleNum(int[][] isConnected) {
         int c=0;
-        for(int i=0;i<arr.length;i++){
+        boolean[] vis=new boolean[isConnected.length];
+        for(int i=0;i<isConnected.length;i++){
             if(!vis[i]){
                 c++;
-                fun(arr,vis,i);
+                fun(isConnected,vis,i);
             }
         }
         return c;
