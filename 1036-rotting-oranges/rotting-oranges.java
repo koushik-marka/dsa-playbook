@@ -14,47 +14,18 @@ class Solution {
             }
         }
         if(c==0) return 0;
+        int[][] dir=new int[][]{{-1,0},{0,-1},{1,0},{0,1}};
         int m=0;
         while(!q.isEmpty()){
             int s=q.size();
             for(int k=0;k<s;k++){
                 int[] in=q.poll();
-                for(int i=0;i<4;i++){
-                    if(i==0){
-                        if(in[0]-1<0) continue;
-                        else{
-                            if(grid[in[0]-1][in[1]]==1){
-                                grid[in[0]-1][in[1]]=2;
-                                q.add(new int[]{in[0]-1,in[1]});
-                            }
-                        }
-                    }
-                    else if(i==1){
-                        if(in[1]-1<0) continue;
-                        else{
-                            if(grid[in[0]][in[1]-1]==1){
-                                grid[in[0]][in[1]-1]=2;
-                                q.add(new int[]{in[0],in[1]-1});
-                            }
-                        }
-                    }
-                    else if(i==2){
-                        if(in[1]+1>=grid[0].length) continue;
-                        else{
-                            if(grid[in[0]][in[1]+1]==1){
-                                grid[in[0]][in[1]+1]=2;
-                                q.add(new int[]{in[0],in[1]+1});
-                            }
-                        }
-                    }
-                    else if(i==3){
-                        if(in[0]+1>=grid.length) continue;
-                        else{
-                            if(grid[in[0]+1][in[1]]==1){
-                                grid[in[0]+1][in[1]]=2;
-                                q.add(new int[]{in[0]+1,in[1]});
-                            }
-                        }
+                for(int[] d: dir){
+                    int ni=in[0]+d[0];
+                    int nj=in[1]+d[1];
+                    if(ni>=0 && nj>=0 && ni<grid.length && nj<grid[0].length && grid[ni][nj]==1){
+                        grid[ni][nj]=2;
+                        q.add(new int[]{ni,nj});
                     }
                 }
                 
