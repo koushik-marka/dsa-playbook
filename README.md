@@ -6,14 +6,20 @@ This repository serves as a record of my problem-solving journey and interview p
 
 ---
 
-## 📊 Progress
+## LeetCode Progress
 
-* 🟢 Easy: 140
-* 🟡 Medium: 65
-* 🔴 Hard: 3
-* 📈 Total Solved: 208
+- **Total Problems Solved:** 434
+- **Easy:** 245
+- **Medium:** 171
+- **Hard:** 18
+- **Maximum Streak:** 107 Days
+- **Active Days:** 293
 
----
+### Languages
+- Java
+- C++
+
+Consistently solving problems across arrays, strings, linked lists, trees, graphs, dynamic programming, greedy algorithms, and other core DSA patterns.
 
 ## 💻 Language
 
