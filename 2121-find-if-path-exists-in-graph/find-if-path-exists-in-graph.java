@@ -1,18 +1,4 @@
 class Solution {
-    boolean ans=false;
-    void dfs(ArrayList<ArrayList<Integer>> al,int s,int d,boolean[] vis){
-        if(vis[s]) return;
-        if(s==d){
-            ans=true;
-            return;
-        }
-        vis[s]=true;
-        for(int i :al.get(s)){
-            if(!vis[i]){
-                dfs(al,i,d,vis);
-            }
-        }
-    }
     public boolean validPath(int n, int[][] edges, int source, int destination) {
         ArrayList<ArrayList<Integer>> al=new ArrayList<>();
         for(int i=0;i<n;i++){
@@ -23,8 +9,20 @@ class Solution {
             al.get(edges[i][1]).add(edges[i][0]);
         }
         boolean[] vis=new boolean[n];
-        dfs(al,source,destination,vis);
+        Queue<Integer> q=new LinkedList<>();
+        q.offer(source);
+        vis[source]=true;
+        while(!q.isEmpty()){
+            int node=q.poll();
+            if(node==destination) return true;
+            for(int i : al.get(node)){
+                if(!vis[i]){
+                    vis[i]=true;
+                    q.add(i);
+                }
+            }
+        }
         
-        return ans;
+        return false;
     }
 }
