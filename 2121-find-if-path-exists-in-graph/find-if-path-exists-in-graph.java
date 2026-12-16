@@ -1,10 +1,15 @@
 class Solution {
-    void dfs(ArrayList<ArrayList<Integer>> al,int s,boolean[] vis){
+    boolean ans=false;
+    void dfs(ArrayList<ArrayList<Integer>> al,int s,int d,boolean[] vis){
         if(vis[s]) return;
+        if(s==d){
+            ans=true;
+            return;
+        }
         vis[s]=true;
         for(int i :al.get(s)){
             if(!vis[i]){
-                dfs(al,i,vis);
+                dfs(al,i,d,vis);
             }
         }
     }
@@ -18,8 +23,8 @@ class Solution {
             al.get(edges[i][1]).add(edges[i][0]);
         }
         boolean[] vis=new boolean[n];
-        dfs(al,source,vis);
-        if(vis[destination]==true) return true;
-        return false;
+        dfs(al,source,destination,vis);
+        
+        return ans;
     }
 }
