@@ -4,16 +4,13 @@ class Solution {
         int i=0;
         int j=people.length-1;
         int c=0;
-        while(i<j){
-            if(people[i]+people[j]>limit){
-                j--;
-            }
-            else{
-                c++;
+        while(i<=j){
+            if(people[i]+people[j]<=limit){
                 i++;
-                j--;
             }
+            j--;
+            c++;
         }
-        return people.length -c;
+        return c;
     }
 }
